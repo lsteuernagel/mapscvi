@@ -371,7 +371,7 @@ adjusted_cell_probabilities = function(dist_Nc,labels_of_neighbor,with_euclidean
     # step 3: apply Gaussian kernel to distances
     d_app = exp(-1*(dist_Nc/(2/sd_nc)^2) )
   }else{
-    d_app = 1 - dist_Nc^2/2 # else just invert cosine distance
+    d_app = 1 - dist_Nc # else just invert cosine distance # v.0.3: removed dist_Nc^2/2 here as this weighted the distances differently than intended
   }
   # step 4: we computed the probability of assigning each label y to the query cell c by normalizing across all adjusted distances
   label_probabilities = tapply(d_app,INDEX = labels_of_neighbor,FUN = sum) / sum(d_app)
